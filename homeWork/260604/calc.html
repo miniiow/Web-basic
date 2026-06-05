@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script>
+        window.onload = function(){
+            let btnNum = []
+            let btnOper = []
+            let display = document.getElementById('display')
+            btnNum = document.getElementsByClassName('num')
+            btnOper = document.getElementsByClassName('oper')
+            let equal = document.querySelector('.equal')
+            let oper = ''
+            let isResult = false
+            let resultNum = 0
+            let sNum = 0
+            let isNewInput = false
+
+            // 숫자 입력
+            for(let i=0;i<btnNum.length;i++){
+                btnNum[i].addEventListener('click', function(){
+                    if(isResult){
+                        display.value = ''
+                        isResult = false
+                    }
+                    if(isNewInput){
+                        display.value = ''
+                        isNewInput = false
+                    }
+                    display.value += btnNum[i].innerText   
+                })
+            }
+            // 연산자 입력
+            for(let i=0;i<btnOper.length;i++){
+                btnOper[i].addEventListener('click', function(){
+                    switch(i){
+                        case 0: // +
+                            addNum()
+                            break
+                        case 1: // -
+                            subNum()
+                            break
+                        case 2: // *
+                            multNum()
+                            break
+                        case 3: // C
+                            clear()
+                            break
+                        case 4: // /
+                            diviNum()
+                            break
+                        default:
+                            break
+                    }
+                })
+            }
+            // 결과 입력
+            equal.addEventListener('click', function(){
+                result()
+            })
+
+            function inputOper(newOper){
+                if(isNewInput){
+                    oper = newOper
+                    return
+                }
+                if(oper == ''){
+                    resultNum = Number(display.value)
+                }
+                else{
+                    calc()
+                }
+                oper = newOper
+                isNewInput = true
+            }
+
+            function calc(){
+                let sNum = Number(display.value)
+                switch(oper){
+                    case '+':
+                        resultNum += sNum
+                        break
+                    case '-':
+                        resultNum -= sNum
+                        break
+                    case '*':
+                        resultNum *= sNum
+                        break
+                    case '/':
+                        resultNum /= sNum
+                        break
+                    default:
+                        break
+                }
+                display.value = resultNum
+            }
+            
+            // 더하기
+            function addNum(){
+                inputOper('+')
+            }
+            // 빼기
+            function subNum(){
+                inputOper('-')
+            }
+            // 곱하기
+            function multNum(){
+                inputOper('*')
+            }
+            // 나누기
+            function diviNum(){
+                inputOper('/')
+            }
+            // 결과
+            function result(){
+                calc()
+                oper = ''
+                isResult = true
+            }
+            // C(초기화)
+            function clear(){
+                oper = ''
+                isResult = false
+                resultNum = 0
+                sNum = 0
+                isNewInput = false
+                displayClear()
+            }
+            // 화면 클리어
+            function displayClear(){
+                display.value = ''
+            }
+            // 결과 확인 후 초기화
+            function goReset(){
+                if(isResult){
+                displayClear()
+                isResult = false
+                }
+            }
+        }
+    </script>
+</head>
+<body>
+    <div>
+        <div id="calcBody">
+            <input type="text" id="display">
+            <div>
+                <button class="num" value="1">1</button>
+                <button class="num" value="2">2</button>
+                <button class="num" value="3">3</button>
+                <button class="oper" value="+">+</button>
+            </div>
+            <div>
+                <button class="num" value="4">4</button>
+                <button class="num" value="5">5</button>
+                <button class="num" value="6">6</button>
+                <button class="oper" value="-">-</button>
+            </div>
+            <div>
+                <button class="num" value="7">7</button>
+                <button class="num" value="8">8</button>
+                <button class="num" value="9">9</button>
+                <button class="oper" value="*">*</button>
+            </div>
+            <div>
+                <button class="num" value="0">0</button>
+                <button class="oper">C</button>
+                <button class="equal" value="=">=</button>
+                <button class="oper" value="/">/</button>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

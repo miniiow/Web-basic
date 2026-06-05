@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        let chul_time = 90
+        let young_time = 60
+        let min_time = 45
+        let baesu_cnt = 1
+        document.write(`<b>< 운동장 한바퀴 도는 소요시간 ></b><br>철수: ${chul_time}초<br>영희: ${young_time}초<br>민수: ${min_time}초<br><br>`)
+        while(true){
+            baesu = chul_time * baesu_cnt
+            console.log(baesu, baesu_cnt)
+            if(baesu % young_time == 0 && baesu%min_time == 0){
+                document.write('8시 출발 후 다시 출발점에서 만나는 시간 : ')
+                document.write(`${8 + parseInt((baesu/60)/60)}시 ${parseInt(baesu/60)}분<br>`)
+                document.write(`${8 + parseInt((baesu/60)/60)}시 ${parseInt(baesu/60)}분에 철수는 총 ${baesu/chul_time}바퀴를 뛰었음<br>`)
+                document.write(`${8 + parseInt((baesu/60)/60)}시 ${parseInt(baesu/60)}분에 영희는 총 ${baesu/young_time}바퀴를 뛰었음<br>`)
+                document.write(`${8 + parseInt((baesu/60)/60)}시 ${parseInt(baesu/60)}분에 민수는 총 ${baesu/min_time}바퀴를 뛰었음<br>`)
+                break
+            }else{
+                baesu_cnt++
+            }
+        }
+        document.write()
+    </script>
+</body>
+</html>

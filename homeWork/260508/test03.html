@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        document.write('<br><b>< ' + '1~50 숫자 중 십의 자리 짝수이면서 일의 자리 홀수고, 3의 배수인 숫자 출력' + ' ></b><br>')
+        let count = 0
+        for(let i=1;i<=50;i++){
+            ten = parseInt(i/10)
+            one = i%10
+            if(i<10){
+                continue
+            }
+            if(ten%2 == 0 && one%2==1 && i%3==0){
+                document.write(i + '&emsp;')
+                count++
+            }
+        }
+        document.write('<br>')
+        document.write('총 개수 : ' + count +'개<br>')
+    </script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        document.write('<br><b>< ' + '100-200 숫자 중 자릿수가 4이고, 6개의 배수 출력' + ' ></b><br>')
+        let count = 0
+        for(let i=100;i<=200;i++){
+            bek = parseInt(i/100)
+            ten = parseInt(i/10)
+            one = parseInt(i%10)
+            if(bek == 4 || ten == 4 || one == 4){
+                if(i%6== 0){
+                    document.write(i + '&emsp;')
+                    count++
+                }
+            }
+        }
+        document.write('<br>총 개수 : ' + count)
+    </script>
+</body>
+</html>
